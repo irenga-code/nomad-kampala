@@ -14,7 +14,7 @@ Next.js 14 (App Router, TypeScript), NO database for now: `src/lib/db.ts` serves
 - The gallery table is auto-filled from `public/images/NN-*.jpg`, so new numbered jpgs appear in the gallery after the DB row is added (delete `data/nomad.db` to reseed).
 
 ## Business facts (from the club's posters; verify with the client)
-- Reservations: +256 778 522 316 / +256 748 653 547
+- Reservations / WhatsApp: +256 751 087 952 (only number; old numbers removed Nov 29)
 - Address: Opposite Shell, Bunga - Ggaba Road
 - Weekly nights seeded: Tipsy Tuesday, Run The City (Thursday is a guess), Just Between Saturday (2AM Concepts), Sunday School. Edit in `src/lib/db.ts` seed or the `events` table.
 - Partner brands seen in photos: Martell, Johnnie Walker, Don Julio.
@@ -60,7 +60,7 @@ Dark luxury theme (black, gold, cream) in `src/app/globals.css`. Home page: spli
 
 ## Update (Nov 21 2026, later): no prices, WhatsApp-first
 - NO PRICES anywhere on the site. Each menu card has "Ask price" (opens WhatsApp for that item); the cart sends an itemised "please send prices" message.
-- ONE WhatsApp number: WA_NUMBER in `src/lib/site.ts` (256778522316). Used by the floating bottom-right button (`WhatsAppFab`), menu, cart, reservation form, contact page, footer and mobile bar. Change it in that one place.
+- ONE WhatsApp number: WA_NUMBER in `src/lib/site.ts` (256751087952). Used by the floating bottom-right button (`WhatsAppFab`), menu, cart, reservation form, contact page, footer and mobile bar. Change it in that one place.
 - Bottle ring replaced by a flat scrolling strip (`BottleMarquee.tsx`).
 
 - Bottle strip and menu cards now use the club's ORIGINAL bottle pictures unchanged (`public/images/bottles/`), scrolling flat (`BottleMarquee.tsx`). The old cutout PNGs and `tools/cutout.py` are no longer used.
@@ -115,3 +115,4 @@ Dark luxury theme (black, gold, cream) in `src/app/globals.css`. Home page: spli
 - `/events`: "This week at NOMAD" = next 7 days with real dates (Kampala time), matched to weekly nights, Reserve button preselects the night. Days with no night say "No public night" (no invented facts).
 - Reserve form: date picker cannot select past dates (Kampala time).
 - Order page mobile fix: the page was ~753px wide on a 390px phone (the swipeable tabs forced the grid wider, so the page scrolled sideways like "two screens"). Fixed with `minmax(0,1fr)` + `min-width:0` on `.order-layout`/`.order-main`/`.mgrid` at the end of globals.css. Checked 360/390/430px: no horizontal overflow on /order (all tabs) and /.
+- Nov 29: contact number changed to ONE number, +256751087952 (SITE.phones, phoneLabels, WA_NUMBER, WA_DISPLAY in src/lib/site.ts). Old numbers removed everywhere in code.

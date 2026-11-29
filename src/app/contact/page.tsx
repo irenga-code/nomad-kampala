@@ -4,7 +4,7 @@ import WhatsAppIcon from "@/components/WhatsAppIcon";
 
 export const metadata = pageMeta({
   title: "Contact & Directions: Night Club on Ggaba Road, Kampala",
-  description: "Find NOMAD Kampala night club opposite Shell on Bunga - Ggaba Road. Call or WhatsApp +256 778 522 316 to reserve a VIP table or ask about bottle service.",
+  description: "Find NOMAD Kampala night club opposite Shell on Bunga - Ggaba Road. Call or WhatsApp +256 751 087 952 to reserve a VIP table or ask about bottle service.",
   path: "/contact",
   image: OG.contact,
 });

@@ -1,8 +1,8 @@
 export const SITE = {
   name: "NOMAD Kampala",
   url: process.env.SITE_URL || "https://www.nomadkampala.com",
-  phones: ["+256778522316", "+256748653547"],
-  phoneLabels: ["+256 778 522 316", "+256 748 653 547"],
+  phones: ["+256751087952"],
+  phoneLabels: ["+256 751 087 952"],
   instagram: "https://www.instagram.com/nomad_kampala/",
   instagramHandle: "@nomad_kampala",
   address: "Opposite Shell, Bunga - Ggaba Road, Kampala, Uganda",
@@ -37,8 +37,8 @@ export const NIGHTS = [
 ];
 
 // The ONE WhatsApp number used everywhere on the site (floating button, menu, cart, reservations).
-export const WA_NUMBER = "256778522316";
-export const WA_DISPLAY = "+256 778 522316";
+export const WA_NUMBER = "256751087952";
+export const WA_DISPLAY = "+256 751 087 952";
 export const waLink = (text: string) => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
 
 // Safe JSON-LD: escape "<" so a string can never close the <script> tag.
