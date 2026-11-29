@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "predev": "node tools/make-variants.mjs",
     "dev": "next dev",
+    "prebuild": "node tools/make-variants.mjs",
     "build": "next build",
     "start": "next start"
   },

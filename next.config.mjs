@@ -30,13 +30,14 @@ const securityHeaders = [
 const nextConfig = {
   poweredByHeader: false,
   compress: true,
-  images: { formats: ["image/avif", "image/webp"], minimumCacheTTL: 2592000 }, // optimise local photos; cached for 30 days
+  images: { loader: "custom", loaderFile: "./src/lib/image-loader.ts" }, // static WebP copies built by tools/make-variants.mjs (no runtime optimizer)
   async redirects() {
     return [{ source: "/menu", destination: "/order", permanent: true }]; // old menu URL keeps its link equity
   },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
+      { source: "/images/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=2592000" }] }, // new image = new file name
       { source: "/api/:path*", headers: [{ key: "Cache-Control", value: "no-store" }] },
       { source: "/admin/:path*", headers: [{ key: "Cache-Control", value: "no-store" }, { key: "X-Robots-Tag", value: "noindex, nofollow" }] },
     ];

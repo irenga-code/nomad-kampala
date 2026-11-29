@@ -158,7 +158,7 @@ export default function Home() {
             {[0, 1].map((copy) =>
               intl.map((a) => (
                 <Link href="/archive?filter=international" className="intl-card" key={`${copy}-${a.slug}`} aria-hidden={copy === 1 || undefined} tabIndex={copy === 1 ? -1 : undefined}>
-                  <img src={opt(a.images[0], 640, 72)} alt={copy === 1 ? "" : a.alt} loading="lazy" width={320} height={400} />
+                  <img src={opt(a.images[0], 640, 72)} alt={copy === 1 ? "" : a.alt}  loading="lazy" />
                   <div><span className="adate">{dateLabel(a.date)}</span><h3>{a.headline}</h3><span className="intl-tag">{a.country}</span></div>
                 </Link>
               ))
