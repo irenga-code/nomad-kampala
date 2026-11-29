@@ -1,4 +1,5 @@
 "use client";
+import { opt } from "@/lib/img";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { NIGHTS, waLink } from "@/lib/site";
 import WhatsAppIcon from "./WhatsAppIcon";
@@ -171,7 +172,7 @@ export function CartDrawer() {
               <ul className="lines">
                 {lines.map((l) => (
                   <li key={l.id}>
-                    <div className="lthumb">{l.image ? <img src={l.image} alt="" /> : <span>{l.name[0]}</span>}</div>
+                    <div className="lthumb">{l.image ? <img src={opt(l.image, 128, 70)} alt="" /> : <span>{l.name[0]}</span>}</div>
                     <div className="linfo"><b>{l.name}</b><span>{l.cat ? CAT_LABEL[l.cat] : "Price on WhatsApp"}</span></div>
                     <div className="stepper" aria-label={`Quantity for ${l.name}`}>
                       <button onClick={() => setQty(l.id, l.qty - 1)} aria-label="Less">&minus;</button>

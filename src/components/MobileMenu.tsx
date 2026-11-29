@@ -27,7 +27,7 @@ export default function MobileMenu() {
       {open && createPortal(
         <div className="mmenu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu">
           <div className="mm-top">
-            <Link href="/" aria-label="NOMAD Kampala home"><img src="/images/nomad-logo.png" alt="NOMAD Kampala logo" width={60} height={56} /></Link>
+            <Link href="/" aria-label="NOMAD Kampala home"><img src="/images/nomad-logo-sm.png" alt="NOMAD Kampala logo" width={60} height={56} /></Link>
             <button className="x" onClick={() => setOpen(false)} aria-label="Close menu">&times;</button>
           </div>
           <nav aria-label="Mobile">

@@ -116,3 +116,8 @@ Dark luxury theme (black, gold, cream) in `src/app/globals.css`. Home page: spli
 - Reserve form: date picker cannot select past dates (Kampala time).
 - Order page mobile fix: the page was ~753px wide on a 390px phone (the swipeable tabs forced the grid wider, so the page scrolled sideways like "two screens"). Fixed with `minmax(0,1fr)` + `min-width:0` on `.order-layout`/`.order-main`/`.mgrid` at the end of globals.css. Checked 360/390/430px: no horizontal overflow on /order (all tabs) and /.
 - Nov 29: contact number changed to ONE number, +256751087952 (SITE.phones, phoneLabels, WA_NUMBER, WA_DISPLAY in src/lib/site.ts). Old numbers removed everywhere in code.
+
+## Update (Nov 29 2026): photo speed + gallery shapes
+- Problems found: gallery strip forced every photo into a 300x420 portrait card (36 of 61 photos are landscape, so they were cut badly); `/gallery` used fixed 4:5 boxes (same crop issue); lightboxes, the international-artists marquee, event page photo and cart thumbnails loaded full-size originals; the logo was 122 KB and the favicon 100 KB.
+- Fixes: `src/lib/gallery-dims.ts` (width/height per photo; REGENERATE when adding numbered photos, falls back to 4:5) feeds `listGallery()`. Strip cards keep each photo's real shape (fixed height, width from ratio, clamped). `/gallery` is a masonry (CSS columns, natural aspect). `src/lib/img.ts` `opt()` serves resized photos for plain `<img>` (lightboxes etc.). `public/images/nomad-logo-sm.png` (240px copy, 35 KB) is used in header/footer/mobile menu; the original `nomad-logo.png` is untouched. Favicon `src/app/icon.png` is 192px (24 KB).
+- Measured (localhost, production build): home on a 390px phone about 0.8 MB of images (was 1.1 MB), desktop home 1.1 MB (was 2.1 MB).

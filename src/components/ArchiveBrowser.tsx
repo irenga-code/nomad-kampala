@@ -1,4 +1,5 @@
 "use client";
+import { opt } from "@/lib/img";
 import { useEffect, useMemo, useState } from "react";
 import Photo from "./Photo";
 
@@ -82,7 +83,7 @@ export default function ArchiveBrowser({
       {open !== null && flat[open] && (
         <div className="lightbox" role="dialog" aria-modal="true" onClick={() => setOpen(null)}>
           <figure onClick={(e) => e.stopPropagation()} style={{ textAlign: "center" }}>
-            <img src={flat[open].src} alt={flat[open].alt} />
+            <img src={opt(flat[open].src)} alt={flat[open].alt} />
             <figcaption style={{ color: "var(--muted)", marginTop: "0.8rem", fontSize: "0.85rem" }}>{flat[open].caption}</figcaption>
           </figure>
           <button className="x" onClick={() => setOpen(null)} aria-label="Close">&times;</button>

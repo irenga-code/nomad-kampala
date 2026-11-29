@@ -10,7 +10,7 @@ export default function Header() {
     <header className="site">
       <div className="container">
         <Link href="/" aria-label="NOMAD Kampala home">
-          <img src="/images/nomad-logo.png" alt="NOMAD Kampala logo" width={60} height={56} />
+          <img src="/images/nomad-logo-sm.png" alt="NOMAD Kampala logo" width={60} height={56} />
         </Link>
         <nav aria-label="Main">
           <ul>

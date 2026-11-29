@@ -1,6 +1,7 @@
 import "server-only";
 import { ARCHIVE } from "./archive-data";
 import { GALLERY_FILES } from "./gallery-files";
+import { GALLERY_DIMS } from "./gallery-dims";
 import { MENU } from "./menu-data";
 
 // Content is served from local data files (no database). Orders and reservations are NOT stored
@@ -68,10 +69,11 @@ export const listEvents = (): NightEvent[] =>
     id: i + 1, slug, title, day, tagline, description, image, banner, sort,
   })).sort((a, b) => a.sort - b.sort);
 
-export const listGallery = (): { id: number; src: string; alt: string }[] =>
+export const listGallery = (): { id: number; src: string; alt: string; w: number; h: number }[] =>
   GALLERY_FILES.map((f, i) => {
     const alt = f.replace(/^\d\d-/, "").replace(/\.jpg$/, "").replace(/-/g, " ");
-    return { id: i + 1, src: `/images/${f}`, alt: `NOMAD Kampala night club - ${alt}` };
+    const [w, h] = GALLERY_DIMS[f] ?? [1200, 1500];
+    return { id: i + 1, src: `/images/${f}`, alt: `NOMAD Kampala night club - ${alt}`, w, h };
   });
 
 export function listArchive(): ArchiveEntry[] {

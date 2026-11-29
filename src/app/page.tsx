@@ -3,6 +3,7 @@ import { listEvents, listGallery } from "@/lib/db";
 import { nextEvent, tonightEvent } from "@/lib/tonight";
 import { FAQ } from "@/lib/faq";
 import { SITE, toLd } from "@/lib/site";
+import { opt } from "@/lib/img";
 import HeroSlider from "@/components/HeroSlider";
 import PicSlider from "@/components/PicSlider";
 import GalleryStrip from "@/components/GalleryStrip";
@@ -157,7 +158,7 @@ export default function Home() {
             {[0, 1].map((copy) =>
               intl.map((a) => (
                 <Link href="/archive?filter=international" className="intl-card" key={`${copy}-${a.slug}`} aria-hidden={copy === 1 || undefined} tabIndex={copy === 1 ? -1 : undefined}>
-                  <img src={a.images[0]} alt={copy === 1 ? "" : a.alt} loading="lazy" />
+                  <img src={opt(a.images[0], 640, 72)} alt={copy === 1 ? "" : a.alt} loading="lazy" width={320} height={400} />
                   <div><span className="adate">{dateLabel(a.date)}</span><h3>{a.headline}</h3><span className="intl-tag">{a.country}</span></div>
                 </Link>
               ))

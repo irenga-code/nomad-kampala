@@ -9,7 +9,7 @@ export default function Footer() {
       <div className="container">
         <div className="cols">
           <div>
-            <img src="/images/nomad-logo.png" alt="NOMAD Kampala" />
+            <img src="/images/nomad-logo-sm.png" alt="NOMAD Kampala" />
             <p>Premium night club in Kampala, Uganda.</p>
           </div>
           <div>
