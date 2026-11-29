@@ -82,3 +82,29 @@ Dark luxury theme (black, gold, cream) in `src/app/globals.css`. Home page: spli
 - CSP: 'unsafe-eval' and no upgrade-insecure-requests ONLY in dev (NODE_ENV!=production); without this, 'next dev' blocked hydration and all JS sliders froze.
 
 - better-sqlite3 removed (Vercel native build). TODO: connect Supabase in src/lib/storage.ts (saveOrder/saveReservation) and db.ts (listOrders/listReservations); gallery photos are listed in src/lib/gallery-files.ts (add new numbered jpgs there).
+
+## Update (Nov 28 2026): Swift Friday photos
+- 14 Swift Friday photos (NOMAD + Swift Friday + African Simba logos are baked into the pictures) saved as `public/images/25-...38-*.jpg` (1600px square) and added to `src/lib/gallery-files.ts`.
+- Placements are defined in `src/lib/swift-photos.ts` (SWIFT): home 'Swift Friday at NOMAD' mosaic (before the gallery), 3 extra shots in the Experience PicSlider, photo grid on `/events/swift-fridays`, 3-photo rows on `/menu` and `/reserve`. Not used in the hero (square, logos would be cropped).
+
+## Update (Nov 28 2026): Order page, nights showcase, SEO
+- `/order` (was `/menu`, which now 308-redirects) = Bottles & Spirits / Cocktails & Drinks / Restaurant & Food tabs, sub-category pills, search, sticky "Your order" panel (desktop), cart drawer + WhatsApp checkout grouped by category. Component: `OrderBrowser.tsx`. `?tab=bottle|drinks|kitchen` preselects a tab. Bottle PNGs are opaque white, so cards show them on a cream "plinth" with `mix-blend-mode: multiply`; the home teaser only uses dark photos.
+- When `/api/orders` or `/api/reservations` return 503 (no DB yet), the cart and reserve form fall back to a ready WhatsApp message.
+- Home: dark Bottle/Cocktail/Food teaser tiles (`TILES` in `src/app/page.tsx`) link to `/order?tab=...`. Weekly nights = `NightsShowcase.tsx` (tabs, prev/next, swipe, autoplay 7s that pauses on hover/focus/touch). Per-night photos, chips and SEO text live in `src/lib/nights.ts`.
+- Mobile: burger + full-screen menu (`MobileMenu.tsx`, rendered in a portal because the header's backdrop-filter breaks `position: fixed`).
+- SEO: `src/lib/seo.ts` (`pageMeta`, `siteGraph`, `eventLd`, `menuLd`, `breadcrumbLd`), `sitemap.ts`, `robots.ts`, 1200x630 share images in `public/images/og/`, one h1 per page, `next/image` optimisation on (`Photo.tsx`).
+- TODO (client to confirm): fill `OPENING_HOURS` and `GEO` in `src/lib/site.ts`; they are left empty on purpose so no wrong data is published. Optional env: `GOOGLE_SITE_VERIFICATION`.
+
+## Update (Nov 28 2026): NOMAD-only branding
+- Only NOMAD branding may show. The 14 Swift Friday photos (`25-…38-*-v2.jpg`) were cropped to the top 87% to remove the baked-in "SWIFT FRIDAY" mark and African Simba Events logo (1600x1392 now). Originals without those marks are not in the repo; backups of the uncropped files are outside it.
+- African Simba logo/text and the organiser phone/website were inpainted out of `banners/swift-fridays-v2.jpg` and the archive posters `2026-10-16…`, `2026-10-30…`, `2026-11-06…` (all `-v2`). The `-v2` suffix busts the 30-day image cache; use a new suffix whenever an image is replaced in place.
+- No site text mentions African Simba Events any more (night chips, taglines, FAQ, archive details). The night's own name "Swift Fridays" is kept as the title. `og-swift-fridays-v2.jpg` was regenerated without the "hosted by" line.
+
+## Update (Nov 28 2026): speed + nav order
+- Nav order: Events, Gallery, Bottles & Food, Archive, Contact (`NAV` in `src/lib/site.ts`).
+- Showcase photos load eagerly (hidden slides never triggered lazy-loading). `sharp` is now a dependency: without it `next dev` optimises images with a very slow WASM encoder. For real speed checks use `npm run build && npm start`.
+
+## Update (Nov 29 2026): Park & Chill photos
+- 19 photos saved as `public/images/39-…57-park-and-chill-*.jpg` and appended to `src/lib/gallery-files.ts`.
+- The baked-in "PARK & CHILL" and "URBAN EMPIRE" strip was cropped off (top 1.5%, bottom 11.5% on the 12 branded shots) and the real `nomad-logo.png` was stamped bottom-left (12% width) on all 19, so only NOMAD branding shows. Originals without the strip are not in the repo.
+- Nov 29 (later): 4 more photos: `58-…minister-of-enjoyment…`, `59-…hennessy-martell-table`, `60-…green-lights-venue` (Park & Chill, strip cropped + NOMAD logo stamped), `61-swift-friday-…-v3` (marks cropped, its own NOMAD logo kept). Home: `hero/park-and-chill-green-venue.jpg` (logo-free) is the first hero slide; 58 and 60 added to the Experience PicSlider.

@@ -5,7 +5,7 @@ import { useState } from "react";
 type Ev = { slug: string; title: string; day: string };
 
 export default function ReserveForm({ events, preselect }: { events: Ev[]; preselect?: string }) {
-  const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
+  const [state, setState] = useState<"idle" | "sending" | "done" | "whatsapp" | "error">("idle");
   const [error, setError] = useState("");
   const [wa, setWa] = useState("");
 
@@ -19,17 +19,28 @@ export default function ReserveForm({ events, preselect }: { events: Ev[]; prese
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
-      const j = await res.json();
-      if (!res.ok) throw new Error(j.error || "Something went wrong");
+      const j = await res.json().catch(() => ({}));
       const night = events.find((x) => x.slug === data.event_slug);
       const text = `Hello NOMAD Kampala, I would like to reserve a table. Name: ${data.name}. Date: ${data.date}. Guests: ${data.guests}.${night ? ` Night: ${night.title}.` : ""}`;
       setWa(waLink(text));
+      if (res.status === 503) return setState("whatsapp"); // online saving not connected yet: WhatsApp carries the request
+      if (!res.ok) throw new Error(j.error || "Something went wrong");
       setState("done");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong");
       setState("error");
     }
   }
+
+  if (state === "whatsapp")
+    return (
+      <div className="msg">
+        Your request is ready. Send it to us on WhatsApp and our team will confirm your table.
+        <p style={{ marginTop: "1rem" }}>
+          <a className="btn solid" href={wa} target="_blank" rel="noopener noreferrer">Send on WhatsApp</a>
+        </p>
+      </div>
+    );
 
   if (state === "done")
     return (

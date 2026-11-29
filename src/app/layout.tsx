@@ -6,56 +6,41 @@ import MobileBar from "@/components/MobileBar";
 import WhatsAppFab from "@/components/WhatsAppFab";
 import CartProvider, { CartDrawer, CartFab } from "@/components/CartProvider";
 import { SITE, toLd } from "@/lib/site";
+import { listEvents } from "@/lib/db";
+import { OG, siteGraph } from "@/lib/seo";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "NOMAD Kampala | Best Night Club in Kampala, Uganda",
+    default: "NOMAD Kampala | Night Club & VIP Lounge in Kampala, Uganda",
     template: "%s | NOMAD Kampala Night Club",
   },
   description: SITE.description,
+  applicationName: SITE.name,
+  category: "Nightlife",
   keywords: [
-    "night club in Kampala", "best night club Kampala", "Kampala nightlife",
-    "night clubs in Uganda", "Bunga Ggaba Road night club", "VIP table reservation Kampala", "bottle service Kampala", "Martell Hennessy Kampala", "club menu Kampala",
-    "live music Kampala", "NOMAD Kampala",
+    "night clubs in Kampala", "night club in Kampala", "Kampala nightlife", "VIP lounge Kampala", "Swift Friday Kampala",
+    "bottle service Kampala", "best night club Kampala", "night clubs in Uganda", "Bunga Ggaba Road night club",
+    "VIP table reservation Kampala", "Martell Hennessy Kampala", "NOMAD Kampala",
   ],
-  alternates: { canonical: "/" },
   openGraph: {
     type: "website", siteName: SITE.name, locale: "en_UG", url: SITE.url,
-    title: "NOMAD Kampala | Best Night Club in Kampala, Uganda",
+    title: "NOMAD Kampala | Night Club & VIP Lounge in Kampala, Uganda",
     description: SITE.description,
-    images: [{ url: "/images/10-artist-green-jacket.jpg", width: 609, height: 737, alt: "Live artist performing at NOMAD Kampala" }],
+    images: [{ url: OG.home.src, width: 1200, height: 630, alt: OG.home.alt }],
   },
-  twitter: { card: "summary_large_image", title: "NOMAD Kampala Night Club", description: SITE.description },
-  robots: { index: true, follow: true },
+  twitter: { card: "summary_large_image", title: "NOMAD Kampala | Night Club & VIP Lounge in Kampala", description: SITE.description, images: [{ url: OG.home.src, alt: OG.home.alt }] },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
   icons: { icon: "/images/nomad-logo.png" },
-};
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "NightClub",
-  name: SITE.name,
-  url: SITE.url,
-  image: `${SITE.url}/images/nomad-logo.png`,
-  description: SITE.description,
-  telephone: SITE.phones[0],
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "Bunga - Ggaba Road, opposite Shell",
-    addressLocality: "Kampala",
-    addressCountry: "UG",
-  },
-  sameAs: [SITE.instagram],
-  areaServed: "Kampala, Uganda",
-  priceRange: "$$",
-  hasMenu: `${SITE.url}/menu`,
+  // Set GOOGLE_SITE_VERIFICATION in Vercel to verify the site in Google Search Console.
+  verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <body>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toLd(jsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toLd(siteGraph(listEvents())) }} />
         <CartProvider>
           <Header />
           <main>{children}</main>

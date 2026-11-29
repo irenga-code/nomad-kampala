@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
+import Photo from "./Photo";
 
 export type ArchiveItem = {
   slug: string;
@@ -65,7 +66,7 @@ export default function ArchiveBrowser({
         {list.map((it) => (
           <article className="acard" key={it.slug}>
             <button className="aimg" onClick={() => setOpen(startIndex(it.slug))} aria-label={`View poster: ${it.title}, ${it.dateLabel}`}>
-              <img src={it.images[0]} alt={it.alt} loading="lazy" />
+              <Photo src={it.images[0]} alt={it.alt} sizes="(max-width: 600px) 92vw, 260px" style={{ objectFit: "cover" }} />
               {it.images.length > 1 && <span className="count">{it.images.length} posters</span>}
             </button>
             <div className="abody">

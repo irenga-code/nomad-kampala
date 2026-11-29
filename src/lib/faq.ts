@@ -11,7 +11,7 @@ export const FAQ = [
   },
   {
     q: "Which nights does NOMAD Kampala have events?",
-    a: "Tipsy Tuesday, Run The City on Thursday, Swift Fridays hosted by African Simba Events, The After Dark on Saturday and Sunday School. See the events page for details.",
+    a: "Tipsy Tuesday, Run The City on Thursday, Swift Fridays, The After Dark on Saturday and Sunday School. See the events page for details.",
   },
   {
     q: "Does NOMAD Kampala host international artists?",

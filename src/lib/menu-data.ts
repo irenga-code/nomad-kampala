@@ -13,9 +13,9 @@ export type MenuSeed = {
 const M = "/images/bottles/";
 
 export const CATEGORIES = [
-  { id: "bottle", label: "Bottle Service" },
+  { id: "bottle", label: "Bottles & Spirits" },
   { id: "drinks", label: "Cocktails & Drinks" },
-  { id: "kitchen", label: "Kitchen & Bites" },
+  { id: "kitchen", label: "Restaurant & Food" },
 ] as const;
 
 export const MENU: MenuSeed[] = [

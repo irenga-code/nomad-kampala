@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import PhotoImg from "./Photo";
 
 export type Photo = { id: number; src: string; alt: string };
 
@@ -20,7 +21,7 @@ export default function GalleryGrid({ items }: { items: Photo[] }) {
       <div className="gallery">
         {items.map((g, k) => (
           <button key={g.id} onClick={() => setOpen(k)} aria-label={`Open photo: ${g.alt}`}>
-            <img src={g.src} alt={g.alt} loading="lazy" />
+            <PhotoImg src={g.src} alt={g.alt} sizes="(max-width: 600px) 92vw, (max-width: 1000px) 46vw, 380px" style={{ objectFit: "cover" }} />
           </button>
         ))}
       </div>

@@ -13,25 +13,25 @@ export default function Footer() {
             <p>Premium night club in Kampala, Uganda.</p>
           </div>
           <div>
-            <h4>Visit</h4>
+            <h2>Visit</h2>
             <p>{SITE.address}</p>
           </div>
           <div>
-            <h4>Reservations</h4>
+            <h2>Reservations</h2>
             {SITE.phones.map((p, i) => (
               <p key={p}><a href={`tel:${p}`}>{SITE.phoneLabels[i]}</a></p>
             ))}
           </div>
           <div>
-            <h4>Explore</h4>
-            <p><Link href="/menu">Bottles &amp; Menu</Link></p>
+            <h2>Explore</h2>
+            <p><Link href="/order">Bottles &amp; Food</Link></p>
             <p><Link href="/events">Weekly events</Link></p>
             <p><Link href="/gallery">Gallery</Link></p>
             <p><Link href="/archive">Archive</Link></p>
             <p><Link href="/reserve">Book a table</Link></p>
           </div>
           <div>
-            <h4>Connect</h4>
+            <h2>Connect</h2>
             <a className="social" href={waLink("Hello NOMAD Kampala, I would like some information.")} target="_blank" rel="noopener noreferrer" aria-label={`Chat with us on WhatsApp ${WA_DISPLAY}`}>
               <WhatsAppIcon size={30} />
               <span><small>Chat on WhatsApp</small><b>{WA_DISPLAY}</b></span>

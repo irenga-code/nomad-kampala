@@ -1,16 +1,36 @@
 import Link from "next/link";
 import { listEvents, listGallery } from "@/lib/db";
-import { nextEvent, todayName, tonightEvent } from "@/lib/tonight";
+import { nextEvent, tonightEvent } from "@/lib/tonight";
 import { FAQ } from "@/lib/faq";
 import { SITE, toLd } from "@/lib/site";
 import HeroSlider from "@/components/HeroSlider";
 import PicSlider from "@/components/PicSlider";
 import GalleryStrip from "@/components/GalleryStrip";
 import Reveal from "@/components/Reveal";
-import BottleMarquee from "@/components/BottleMarquee";
+import NightsShowcase, { type Night } from "@/components/NightsShowcase";
+import Photo from "@/components/Photo";
 import { dateLabel, listArchive } from "@/lib/db";
+import { SWIFT } from "@/lib/swift-photos";
+import { NIGHT_EXTRA } from "@/lib/nights";
+import { OG, pageMeta } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
+export const metadata = pageMeta({
+  title: "NOMAD Kampala | Night Club & VIP Lounge in Kampala, Uganda",
+  absoluteTitle: true,
+  description: "NOMAD is a premium night club and VIP lounge on Bunga - Ggaba Road, Kampala. Live artists, resident DJs, Swift Friday, bottle service and VIP table reservations.",
+  path: "/",
+  image: OG.home,
+});
+
+const TILES = [
+  { href: "/order?tab=bottle", n: "01", title: "Bottles & Spirits", img: SWIFT.glow.src, alt: SWIFT.glow.alt, pos: "center 40%",
+    copy: "Martell, Hennessy, Don Julio, Johnnie Walker and Luc Belaire, brought to your table with the full NOMAD show.", tags: ["Cognac", "Tequila", "Whisky", "Bubbly"] },
+  { href: "/order?tab=drinks", n: "02", title: "Cocktails & Drinks", img: SWIFT.pour.src, alt: SWIFT.pour.alt, pos: "center 50%",
+    copy: "Signature cocktails, shots, mocktails and ice-cold beer, poured fast and served cold.", tags: ["Cocktails", "Shots", "Beer", "Mocktails"] },
+  { href: "/order?tab=kitchen", n: "03", title: "Restaurant & Food", img: "/images/20-pizza-01.jpg", alt: "Stone-baked pizza from the NOMAD Kampala restaurant kitchen", pos: "center",
+    copy: "Stone-baked pizza, Kampala-style grills, wings and sharing platters from our kitchen.", tags: ["Pizza", "Grills", "Bites", "Platters"] },
+];
 
 const BRANDS = ["Martell", "Johnnie Walker", "Don Julio 1942", "Live Bands", "Resident DJs", "VIP Tables", "Bottle Service", "Kampala Nights"];
 
@@ -19,12 +39,18 @@ export default function Home() {
   const gallery = listGallery();
   const tonight = tonightEvent(events);
   const next = nextEvent(events);
-  const today = todayName();
   const archive = listArchive();
   const intl = archive.filter((a) => a.intl);
   const recent = archive.slice(0, 4);
   // Hero background: stage-light photos, one at a time (landscape only, so every photo fills the full background).
+  const nights: Night[] = events.map((e) => ({
+    slug: e.slug, title: e.title, day: e.day, tagline: e.tagline, description: e.description,
+    chips: NIGHT_EXTRA[e.slug]?.chips ?? [],
+    photos: NIGHT_EXTRA[e.slug]?.photos ?? [{ src: e.image, alt: `${e.title} at NOMAD Kampala night club` }],
+  }));
+  const startNight = Math.max(0, events.findIndex((e) => e.slug === (tonight ?? next).slug));
   const slides = [
+    { src: "/images/hero/park-and-chill-green-venue.jpg", alt: "Guests under green stage lights at NOMAD Kampala night club" },
     { src: "/images/hero/light-beams.jpg", alt: "Laser beams and purple spotlights inside NOMAD Kampala night club" },
     { src: "/images/hero/light-lasers.jpg", alt: "Blue and pink laser beams at NOMAD Kampala night club" },
     { src: "/images/hero/light-projectors.jpg", alt: "Stage spotlights glowing through haze" },
@@ -48,11 +74,11 @@ export default function Home() {
           Kampala&apos;s <em>finest</em> night club
         </h1>
         <p className="lead">
-          Bass up, bottles out. Live artists, resident DJs and VIP bottle service on Bunga - Ggaba Road. Reserve your table and pre-order your bottles.
+          NOMAD is a premium night club and VIP lounge on Bunga - Ggaba Road. Live artists, resident DJs, Swift Friday and bottle service at the heart of Kampala nightlife.
         </p>
         <div className="cta">
           <Link className="btn solid" href="/reserve">Reserve a table</Link>
-          <Link className="btn" href="/menu">Bottles &amp; menu</Link>
+          <Link className="btn" href="/order">Order bottles &amp; food</Link>
           <Link className="btn" href="/events">Weekly events</Link>
         </div>
         <div className="hero-meta">
@@ -68,28 +94,17 @@ export default function Home() {
         </div>
       </div>
 
-      <section className="block">
+      <section className="block nights-section">
         <div className="container">
           <Reveal>
-            <div className="section-head">
+            <div className="section-head center">
               <span className="eyebrow">Every week</span>
-              <h2>Pick your night at NOMAD</h2>
-              <p>{events.length} nights, {events.length} moods. Tap a night to see the details and book your table.</p>
+              <h2>Five nights of Kampala nightlife</h2>
+              <p>From Tipsy Tuesday to Sunday School, every night at NOMAD has its own sound, crowd and bottle-service energy. Pick yours and reserve a table.</p>
             </div>
           </Reveal>
           <Reveal>
-            <div className="nights">
-              {events.map((e) => (
-                <Link href={`/events/${e.slug}`} className={`night${e.banner ? " banner" : ""}${e.day === today ? " today" : ""}`} key={e.slug}>
-                                    <img src={e.image} alt={`${e.title} at NOMAD Kampala night club`} loading="lazy" />
-                  <div className="body">
-                    <span className="day">{e.day}</span>
-                    <h3>{e.title}</h3>
-                    <p>{e.tagline}</p>
-                  </div>
-                </Link>
-              ))}
-            </div>
+            <NightsShowcase nights={nights} initial={startNight} />
           </Reveal>
         </div>
       </section>
@@ -98,13 +113,32 @@ export default function Home() {
         <div className="container">
           <Reveal>
             <div className="section-head center">
-              <span className="eyebrow">Bottles &amp; Menu</span>
-              <h2>Bottles out. Bass up.</h2>
-              <p>Martell, Hennessy, Don Julio and more, plus cocktails and hot bites from our kitchen. Build your order and ask for prices on WhatsApp.</p>
+              <span className="eyebrow">Bottles &amp; Restaurant</span>
+              <h2>Bottle service and a full kitchen</h2>
+              <p>Order premium bottles and dishes from our restaurant in one go. We confirm prices and availability on WhatsApp, and your table is ready when you arrive.</p>
             </div>
           </Reveal>
-          <BottleMarquee />
-          <p style={{ textAlign: "center", marginTop: "1rem" }}><Link className="btn solid" href="/menu">Open the menu</Link></p>
+          <Reveal>
+            <div className="tiles">
+              {TILES.map((t) => (
+                <Link href={t.href} className="tile" key={t.href}>
+                  <Photo src={t.img} alt={t.alt} sizes="(max-width: 760px) 92vw, 380px" style={{ objectFit: "cover", objectPosition: t.pos }} />
+                  <div className="tbody">
+                    <span className="tn">{t.n}</span>
+                    <h3>{t.title}</h3>
+                    <p>{t.copy}</p>
+                    <ul>{t.tags.map((x) => <li key={x}>{x}</li>)}</ul>
+                    <span className="tgo">Order now <i aria-hidden>&rarr;</i></span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+            <p className="brandline">Martell &middot; Hennessy &middot; Don Julio &middot; Johnnie Walker &middot; Luc Belaire &middot; Clase Azul</p>
+            <p style={{ textAlign: "center", display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap" }}>
+              <Link className="btn solid" href="/order">Order bottles &amp; food</Link>
+              <Link className="btn" href="/reserve">Reserve a table</Link>
+            </p>
+          </Reveal>
         </div>
       </section>
 
@@ -153,6 +187,11 @@ export default function Home() {
               { src: "/images/06-bottle-service-black-label.jpg", alt: "VIP bottle service at NOMAD Kampala" },
               { src: "/images/hero/light-sparklers.jpg", alt: "Sparkler bottle service celebration at NOMAD Kampala", pos: "center 60%" },
               { src: "/images/hero/light-confetti.jpg", alt: "Crowd and confetti on the dance floor at NOMAD Kampala", pos: "center 55%" },
+              { src: "/images/58-park-and-chill-minister-of-enjoyment-bottle-girls.jpg", alt: "Bottle girls presenting Don Julio at NOMAD Kampala night club", pos: "center 40%" },
+              { src: "/images/60-park-and-chill-green-lights-venue.jpg", alt: "Packed dance floor under green lights at NOMAD Kampala", pos: "center 55%" },
+              { ...SWIFT.glow, pos: "center 40%" },
+              { ...SWIFT.rich, pos: "center 40%" },
+              { ...SWIFT.champagne, pos: "center 40%" },
             ]} />
           </Reveal>
         </div>
@@ -182,7 +221,7 @@ export default function Home() {
           <div className="archive-grid">
             {recent.map((a) => (
               <Link href="/archive" className="acard" key={a.slug}>
-                <span className="aimg"><img src={a.images[0]} alt={a.alt} loading="lazy" /></span>
+                <span className="aimg"><Photo src={a.images[0]} alt={a.alt} sizes="(max-width: 600px) 92vw, 260px" style={{ objectFit: "cover" }} /></span>
                 <div className="abody"><span className="adate">{dateLabel(a.date)}</span><h3>{a.title}</h3></div>
               </Link>
             ))}

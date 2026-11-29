@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import Photo from "./Photo";
 
 export type Slide = { src: string; alt: string; pos?: string; portrait?: boolean };
 
@@ -15,8 +16,8 @@ export default function HeroSlider({ slides, children }: { slides: Slide[]; chil
       <div className="hero-slides" aria-hidden>
         {slides.map((s, k) => (
           <div className={`hslide${k === i ? " on" : ""}${s.portrait ? " portrait" : ""}`} key={s.src}>
-            {s.portrait && <img className="bgfill" src={s.src} alt="" />}
-            <img className="main" src={s.src} alt="" loading={k === 0 ? "eager" : "lazy"} style={{ objectPosition: s.pos || "center" }} />
+            {s.portrait && <Photo className="bgfill" src={s.src} alt="" sizes="100vw" quality={40} />}
+            <Photo className="main" src={s.src} alt="" sizes="100vw" priority={k === 0} quality={70} style={{ objectPosition: s.pos || "center" }} />
           </div>
         ))}
       </div>

@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import type { Photo } from "./GalleryGrid";
+import PhotoImg from "./Photo";
 
 // Continuous, auto-scrolling strip of rounded photo cards (pauses on hover, tap/click opens a lightbox).
 export default function GalleryStrip({ items }: { items: Photo[] }) {
@@ -18,7 +19,7 @@ export default function GalleryStrip({ items }: { items: Photo[] }) {
   }, [open, n]);
   const card = (g: Photo, k: number, dup: boolean) => (
     <button className="gstrip-card" key={(dup ? "d" : "a") + g.id} onClick={() => setOpen(k)} aria-label={`Open photo: ${g.alt}`} tabIndex={dup ? -1 : 0} aria-hidden={dup}>
-      <img src={g.src} alt={dup ? "" : g.alt} loading="lazy" />
+      <PhotoImg src={g.src} alt={dup ? "" : g.alt} sizes="(max-width: 640px) 230px, 300px" quality={70} />
     </button>
   );
   return (

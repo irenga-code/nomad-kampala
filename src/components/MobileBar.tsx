@@ -6,7 +6,7 @@ export default function MobileBar() {
   return (
     <div className="mobilebar">
       <a href={`tel:${SITE.phones[0]}`}>Call</a>
-      <Link href="/menu">Menu</Link>
+      <Link href="/order">Order</Link>
       <a href={wa} target="_blank" rel="noopener noreferrer">WhatsApp</a>
       <Link href="/reserve">Reserve</Link>
     </div>

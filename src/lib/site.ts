@@ -10,6 +10,24 @@ export const SITE = {
     "NOMAD Kampala is a premium night club in Kampala, Uganda. Live bands, top artists, resident DJs, VIP bottle service and table reservations on Bunga - Ggaba Road.",
 };
 
+// ---- Local SEO facts: fill these from the club's Google Business Profile, then they appear in the structured data. ----
+// Left empty on purpose: wrong hours or a wrong map pin in JSON-LD hurts trust and rankings, so nothing is published until confirmed.
+export type DayName = "Monday" | "Tuesday" | "Wednesday" | "Thursday" | "Friday" | "Saturday" | "Sunday";
+/** e.g. { days: ["Friday", "Saturday"], opens: "21:00", closes: "05:00" } (24h clock, Kampala time) */
+export const OPENING_HOURS: { days: DayName[]; opens: string; closes: string }[] = [];
+/** The exact pin from Google Maps, e.g. { lat: 0.0000, lng: 32.0000 } */
+export const GEO: { lat: number; lng: number } | null = null;
+/** Public content last reviewed (used for sitemap lastModified). Update when copy or photos change. */
+export const CONTENT_UPDATED = "2026-11-28";
+
+export const NAV = [
+  { href: "/events", label: "Events" },
+  { href: "/gallery", label: "Gallery" },
+  { href: "/order", label: "Bottles & Food" },
+  { href: "/archive", label: "Archive" },
+  { href: "/contact", label: "Contact" },
+];
+
 export const NIGHTS = [
   { slug: "tipsy-tuesday", label: "Tuesday: Tipsy Tuesday" },
   { slug: "run-the-city", label: "Thursday: Run The City" },

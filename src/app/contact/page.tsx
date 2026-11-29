@@ -1,26 +1,28 @@
-import type { Metadata } from "next";
-import { SITE, WA_DISPLAY, waLink } from "@/lib/site";
+import { SITE, WA_DISPLAY, toLd, waLink } from "@/lib/site";
+import { breadcrumbLd, OG, pageMeta } from "@/lib/seo";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 
-export const metadata: Metadata = {
-  title: "Contact & Location",
-  description: "Find NOMAD Kampala night club opposite Shell on Bunga - Ggaba Road. Call or WhatsApp to reserve your table.",
-  alternates: { canonical: "/contact" },
-};
+export const metadata = pageMeta({
+  title: "Contact & Directions: Night Club on Ggaba Road, Kampala",
+  description: "Find NOMAD Kampala night club opposite Shell on Bunga - Ggaba Road. Call or WhatsApp +256 778 522 316 to reserve a VIP table or ask about bottle service.",
+  path: "/contact",
+  image: OG.contact,
+});
 
 export default function Contact() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toLd(breadcrumbLd([{ name: "Contact", path: "/contact" }])) }} />
       <div className="page-title container">
         <p className="eyebrow">Find us</p>
-        <h1>Contact NOMAD Kampala</h1>
+        <h1>Contact NOMAD Kampala Night Club</h1>
       </div>
       <section className="block">
         <div className="container split">
           <div>
-            <h3>Location</h3>
+            <h2>Location</h2>
             <p>{SITE.address}</p>
-            <h3 style={{ marginTop: "1.5rem" }}>Reservations</h3>
+            <h2 style={{ marginTop: "1.5rem" }}>Reservations</h2>
             {SITE.phones.map((p, i) => (
               <p key={p}><a href={`tel:${p}`}>Call {SITE.phoneLabels[i]}</a></p>
             ))}
@@ -29,7 +31,7 @@ export default function Contact() {
                 <WhatsAppIcon size={18} /> WhatsApp {WA_DISPLAY}
               </a>
             </p>
-            <h3 style={{ marginTop: "1.5rem" }}>Follow us</h3>
+            <h2 style={{ marginTop: "1.5rem" }}>Follow us</h2>
             <p><a href={SITE.instagram} target="_blank" rel="noopener noreferrer">Instagram {SITE.instagramHandle}</a></p>
           </div>
           <iframe

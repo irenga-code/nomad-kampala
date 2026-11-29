@@ -1,22 +1,21 @@
 import type { MetadataRoute } from "next";
-import { SITE } from "@/lib/site";
 import { listEvents } from "@/lib/db";
+import { abs, lastModified } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
+// Every public page. /admin, /api and the old /menu URL (redirects to /order) are deliberately not listed.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-  const pages: MetadataRoute.Sitemap = [
-    { url: SITE.url, priority: 1, changeFrequency: "weekly", lastModified: now },
-    { url: `${SITE.url}/events`, priority: 0.9, changeFrequency: "weekly", lastModified: now },
-    { url: `${SITE.url}/reserve`, priority: 0.9, changeFrequency: "monthly", lastModified: now },
-    { url: `${SITE.url}/gallery`, priority: 0.7, changeFrequency: "weekly", lastModified: now },
-    { url: `${SITE.url}/menu`, priority: 0.9, changeFrequency: "weekly", lastModified: now },
-    { url: `${SITE.url}/archive`, priority: 0.7, changeFrequency: "weekly", lastModified: now },
-    { url: `${SITE.url}/contact`, priority: 0.8, changeFrequency: "yearly", lastModified: now },
+  const lastMod = lastModified();
+  const pages: [string, number, MetadataRoute.Sitemap[number]["changeFrequency"]][] = [
+    ["/", 1, "weekly"],
+    ["/events", 0.9, "weekly"],
+    ["/order", 0.9, "weekly"],
+    ["/reserve", 0.9, "monthly"],
+    ["/gallery", 0.7, "weekly"],
+    ["/archive", 0.7, "weekly"],
+    ["/contact", 0.8, "yearly"],
   ];
-  const events: MetadataRoute.Sitemap = listEvents().map((e) => ({
-    url: `${SITE.url}/events/${e.slug}`, priority: 0.8, changeFrequency: "weekly", lastModified: now,
-  }));
-  return [...pages, ...events];
+  const events = listEvents().map((e): [string, number, "weekly"] => [`/events/${e.slug}`, 0.8, "weekly"]);
+  return [...pages, ...events].map(([path, priority, changeFrequency]) => ({ url: abs(path), lastModified: lastMod, changeFrequency, priority }));
 }

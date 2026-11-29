@@ -3,7 +3,10 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import { NIGHTS, waLink } from "@/lib/site";
 import WhatsAppIcon from "./WhatsAppIcon";
 
-export type CartLine = { id: number; name: string; image: string | null; qty: number };
+export type Cat = "bottle" | "drinks" | "kitchen";
+export const CAT_LABEL: Record<Cat, string> = { bottle: "Bottles & Spirits", drinks: "Cocktails & Drinks", kitchen: "Restaurant & Food" };
+const CATS = Object.keys(CAT_LABEL) as Cat[];
+export type CartLine = { id: number; name: string; image: string | null; cat?: Cat; qty: number };
 type Ctx = {
   lines: CartLine[]; count: number; bump: number;
   add: (l: Omit<CartLine, "qty">) => void; setQty: (id: number, q: number) => void; clear: () => void;
@@ -29,7 +32,7 @@ export default function CartProvider({ children }: { children: React.ReactNode }
       if (Array.isArray(raw)) {
         setLines(raw.filter((l) => l && Number.isInteger(l.id) && typeof l.name === "string" && Number.isInteger(l.qty) && l.qty >= 1 && l.qty <= 50
           && (l.image === null || (typeof l.image === "string" && l.image.startsWith("/images/"))))
-          .slice(0, 60).map((l) => ({ id: l.id, name: String(l.name).slice(0, 120), image: l.image, qty: l.qty })));
+          .slice(0, 60).map((l) => ({ id: l.id, name: String(l.name).slice(0, 120), image: l.image, cat: CATS.includes(l.cat) ? (l.cat as Cat) : undefined, qty: l.qty })));
       }
     } catch { /* ignore */ }
     setReady(true);
@@ -81,6 +84,7 @@ export function CartDrawer() {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
   const [done, setDone] = useState<Done | null>(null);
+  const [noSave, setNoSave] = useState(false); // online saving unavailable (no database yet): WhatsApp carries the order
   const today = new Date(Date.now() + 3 * 3600 * 1000).toISOString().slice(0, 10);
 
   useEffect(() => {
@@ -93,17 +97,19 @@ export function CartDrawer() {
 
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => setF({ ...f, [k]: e.target.value });
 
-  function message(id: number) {
+  function message(id: number | null) {
     const night = NIGHTS.find((n) => n.slug === f.night)?.label;
     const head = mode === "table"
       ? `*Table reservation + pre-order*\nDate: ${f.date}\nGuests: ${f.guests}${night ? `\nNight: ${night}` : ""}`
       : `*Order inquiry*`;
+    // Group items so bottles, drinks and food read clearly in one combined order.
+    const groups = [...CATS, undefined].map((c) => ({ c, items: lines.filter((l) => l.cat === c) })).filter((g) => g.items.length);
+    const items = groups.flatMap((g) => [g.c ? `*${CAT_LABEL[g.c]}*` : "*Other items*", ...g.items.map((l) => `- ${l.qty} x ${l.name}`), ""]);
     return [
-      `Hello NOMAD Kampala! New order request #${id}`, "", head, `Name: ${f.name}`, `Phone: ${f.phone}`, "",
-      "*Items*",
-      ...lines.map((l) => `- ${l.qty} x ${l.name}`),
-      ...(f.notes ? ["", `Notes: ${f.notes}`] : []),
-      "", "Please send me the prices and confirm availability. Thank you!",
+      `Hello NOMAD Kampala! New order request${id ? ` #${id}` : ""}`, "", head, `Name: ${f.name}`, `Phone: ${f.phone}`, "",
+      ...items,
+      ...(f.notes ? [`Notes: ${f.notes}`, ""] : []),
+      "Please send me the prices and confirm availability. Thank you!",
     ].join("\n");
   }
 
@@ -120,7 +126,17 @@ export function CartDrawer() {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ kind: mode, ...f, event_slug: f.night, guests: Number(f.guests), items: lines.map((l) => ({ id: l.id, qty: l.qty })) }),
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
+      if (res.status === 503) {
+        // Saving is not available yet: WhatsApp still carries the full order.
+        setNoSave(true);
+        if (!whatsapp) { w?.close(); return setErr("Online saving is not available yet. Please send your order on WhatsApp instead."); }
+        const url = waLink(message(null));
+        if (w) w.location.href = url;
+        setDone({ id: 0, url, kind: mode, sent: true });
+        clear();
+        return;
+      }
       if (!res.ok) { w?.close(); return setErr(data.error || "Could not save your order. Please try again."); }
       const url = waLink(message(data.id));
       if (w) w.location.href = url;
@@ -143,12 +159,12 @@ export function CartDrawer() {
         {done ? (
           <div className="drawer-body done">
             <p className="big">Cheers, {f.name.split(" ")[0] || "friend"}!</p>
-            <p>Your {done.kind === "table" ? "table reservation and pre-order" : "order inquiry"} <b>#{done.id}</b> is saved. Our team will confirm shortly.</p>
+            <p>{done.id ? <>Your {done.kind === "table" ? "table reservation and pre-order" : "order inquiry"} <b>#{done.id}</b> is saved. Our team will confirm shortly.</> : <>Your {done.kind === "table" ? "table reservation and pre-order" : "order"} is ready on WhatsApp. Send the message and our team will reply with prices and availability.</>}</p>
             <p><a className="btn solid" href={done.url} target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={20} color="currentColor" /> {done.sent ? "Open WhatsApp again" : "Send it on WhatsApp too"}</a></p>
-            <p><button className="btn" onClick={() => { setDone(null); setOpen(false); }}>Back to the menu</button></p>
+            <p><button className="btn" onClick={() => { setDone(null); setOpen(false); }}>Keep browsing</button></p>
           </div>
         ) : count === 0 ? (
-          <div className="drawer-body empty"><p>Your order is empty.</p><p style={{ color: "var(--muted)" }}>Add bottles, cocktails or bites from the menu.</p></div>
+          <div className="drawer-body empty"><p>Your order is empty.</p><p style={{ color: "var(--muted)" }}>Add bottles, cocktails or food to start your order.</p></div>
         ) : (
           <>
             <div className="drawer-body">
@@ -156,7 +172,7 @@ export function CartDrawer() {
                 {lines.map((l) => (
                   <li key={l.id}>
                     <div className="lthumb">{l.image ? <img src={l.image} alt="" /> : <span>{l.name[0]}</span>}</div>
-                    <div className="linfo"><b>{l.name}</b><span>Price on WhatsApp</span></div>
+                    <div className="linfo"><b>{l.name}</b><span>{l.cat ? CAT_LABEL[l.cat] : "Price on WhatsApp"}</span></div>
                     <div className="stepper" aria-label={`Quantity for ${l.name}`}>
                       <button onClick={() => setQty(l.id, l.qty - 1)} aria-label="Less">&minus;</button>
                       <span>{l.qty}</span>
@@ -194,7 +210,7 @@ export function CartDrawer() {
             </div>
             <footer>
               <button className="btn solid wa" disabled={busy} onClick={() => submit(true)}>{busy ? "Saving..." : <><WhatsAppIcon size={20} color="currentColor" /> Ask prices &amp; send order</>}</button>
-              <button className="btn" disabled={busy} onClick={() => submit(false)}>Save pre-order only</button>
+              {!noSave && <button className="btn" disabled={busy} onClick={() => submit(false)}>Save pre-order only</button>}
               <p className="fine">Our team replies on WhatsApp with prices and availability. Please drink responsibly. 18+.</p>
             </footer>
           </>

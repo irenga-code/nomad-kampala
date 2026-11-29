@@ -30,7 +30,10 @@ const securityHeaders = [
 const nextConfig = {
   poweredByHeader: false,
   compress: true,
-  images: { unoptimized: true }, // site uses plain <img>; keeps the image optimizer switched off
+  images: { formats: ["image/avif", "image/webp"], minimumCacheTTL: 2592000 }, // optimise local photos; cached for 30 days
+  async redirects() {
+    return [{ source: "/menu", destination: "/order", permanent: true }]; // old menu URL keeps its link equity
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
