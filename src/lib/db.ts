@@ -69,11 +69,12 @@ export const listEvents = (): NightEvent[] =>
     id: i + 1, slug, title, day, tagline, description, image, banner, sort,
   })).sort((a, b) => a.sort - b.sort);
 
-export const listGallery = (): { id: number; src: string; alt: string; w: number; h: number }[] =>
+export const listGallery = (): { id: number; src: string; alt: string; w: number; h: number; thumb: string; large: string }[] =>
   GALLERY_FILES.map((f, i) => {
     const alt = f.replace(/^\d\d-/, "").replace(/\.jpg$/, "").replace(/-/g, " ");
     const [w, h] = GALLERY_DIMS[f] ?? [1200, 1500];
-    return { id: i + 1, src: `/images/${f}`, alt: `NOMAD Kampala night club - ${alt}`, w, h };
+    return { id: i + 1, src: `/images/${f}`, alt: `NOMAD Kampala night club - ${alt}`, w, h,
+      thumb: `/images/gallery/${f.replace(/\.jpg$/, "")}-s.webp`, large: `/images/gallery/${f.replace(/\.jpg$/, "")}-l.webp` };
   });
 
 export function listArchive(): ArchiveEntry[] {

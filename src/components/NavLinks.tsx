@@ -8,6 +8,7 @@ export default function NavLinks() {
   const path = usePathname();
   return (
     <>
+      <li className="nl"><Link href="/" className={path === "/" ? "on" : undefined} aria-current={path === "/" ? "page" : undefined}>Home</Link></li>
       {NAV.map((l) => {
         const on = path === l.href || path.startsWith(`${l.href}/`);
         return (
