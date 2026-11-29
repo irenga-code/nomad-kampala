@@ -492,3 +492,26 @@ footer.site .social b { font-weight: 400; color: var(--cream); font-size: 1.05re
   .nactions .btn { width: 100%; justify-content: center; }
   .tbody h3 { font-size: 1.55rem; }
 }
+
+.skip-link { position: absolute; left: 1rem; top: -4rem; z-index: 1000; background: var(--gold); color: #1a1208; padding: 0.7rem 1.1rem; text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.72rem; transition: top 0.2s; }
+.skip-link:focus { top: 1rem; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--gold2); outline-offset: 3px; }
+.week { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; }
+.week-day { border: 1px solid rgba(217, 179, 108, 0.25); background: var(--bg2); padding: 1.2rem 1.3rem; display: flex; flex-direction: column; gap: 0.35rem; transition: border-color 0.3s; }
+.week-day:hover { border-color: var(--gold); }
+.week-day.today { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold) inset; }
+.week-day .wd { color: var(--gold); text-transform: uppercase; letter-spacing: 0.2em; font-size: 0.7rem; }
+.week-day h3 { font-size: 1.25rem; color: var(--cream); margin: 0; }
+.week-day p { margin: 0; opacity: 0.75; font-size: 0.9rem; }
+.week-day .btn { margin-top: 0.7rem; padding: 0.7rem 1.2rem; justify-content: center; }
+
+/* Order page: keep everything inside one phone screen (no sideways scrolling). */
+.order-layout > * { min-width: 0; }
+.order-main { min-width: 0; max-width: 100%; }
+.mgrid > * { min-width: 0; }
+@media (max-width: 1000px) {
+  .order-layout { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .order-main .mgrid, .mgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

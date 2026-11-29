@@ -13,9 +13,24 @@ export const metadata = pageMeta({
   image: OG.events,
 });
 
+function nextSeven() {
+  const out: { date: Date; iso: string }[] = [];
+  const now = Date.now();
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(now + i * 86400000);
+    out.push({ date: d, iso: d.toLocaleDateString("en-CA", { timeZone: "Africa/Kampala" }) });
+  }
+  return out;
+}
+
 export default function Events() {
   const events = listEvents();
   const today = todayName();
+  const week = nextSeven().map(({ date, iso }) => ({
+    iso,
+    weekday: date.toLocaleDateString("en-US", { weekday: "long", timeZone: "Africa/Kampala" }),
+    label: date.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Africa/Kampala" }),
+  })).map((d) => ({ ...d, event: events.find((e) => e.day === d.weekday) ?? null }));
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toLd(breadcrumbLd([{ name: "Events", path: "/events" }])) }} />
@@ -24,6 +39,32 @@ export default function Events() {
         <h1>Kampala Nightlife: Weekly Events at NOMAD</h1>
         <p>Something is always happening at NOMAD. Pick your night and reserve your table.</p>
       </div>
+      <section className="block">
+        <div className="container">
+          <span className="eyebrow">Next 7 days</span>
+          <h2 style={{ margin: "0.6rem 0 1.4rem" }}>This week at NOMAD</h2>
+          <div className="week">
+            {week.map((d) => (
+              <div className={`week-day${d.weekday === today ? " today" : ""}`} key={d.iso}>
+                <span className="wd">{d.weekday === today ? "Tonight" : d.weekday} · {d.label}</span>
+                {d.event ? (
+                  <>
+                    <h3>{d.event.title}</h3>
+                    <p>{d.event.tagline}</p>
+                    <Link className="btn" href={`/reserve?event=${d.event.slug}`}>Reserve</Link>
+                  </>
+                ) : (
+                  <>
+                    <h3>No public night</h3>
+                    <p>Ask us about a private booking or VIP table.</p>
+                    <Link className="btn" href="/reserve">Enquire</Link>
+                  </>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
       <section className="block">
         <div className="container nights">
           {events.map((e) => (

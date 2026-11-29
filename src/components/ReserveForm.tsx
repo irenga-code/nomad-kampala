@@ -63,7 +63,7 @@ export default function ReserveForm({ events, preselect }: { events: Ev[]; prese
         <label>Number of guests<input name="guests" type="number" min={1} max={100} defaultValue={4} required /></label>
       </div>
       <div className="row">
-        <label>Date<input name="date" type="date" required /></label>
+        <label>Date<input name="date" type="date" required min={new Date().toLocaleDateString("en-CA", { timeZone: "Africa/Kampala" })} /></label>
         <label>Night
           <select name="event_slug" defaultValue={preselect || ""}>
             <option value="">Any night</option>

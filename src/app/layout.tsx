@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -31,10 +31,11 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", title: "NOMAD Kampala | Night Club & VIP Lounge in Kampala", description: SITE.description, images: [{ url: OG.home.src, alt: OG.home.alt }] },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
-  icons: { icon: "/images/nomad-logo.png" },
   // Set GOOGLE_SITE_VERIFICATION in Vercel to verify the site in Google Search Console.
   verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
 };
+
+export const viewport: Viewport = { themeColor: "#07050b", colorScheme: "dark" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -42,8 +43,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toLd(siteGraph(listEvents())) }} />
         <CartProvider>
+          <a className="skip-link" href="#main">Skip to content</a>
           <Header />
-          <main>{children}</main>
+          <main id="main">{children}</main>
           <Footer />
           <MobileBar />
           <CartFab />

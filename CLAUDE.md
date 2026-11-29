@@ -108,3 +108,10 @@ Dark luxury theme (black, gold, cream) in `src/app/globals.css`. Home page: spli
 - 19 photos saved as `public/images/39-…57-park-and-chill-*.jpg` and appended to `src/lib/gallery-files.ts`.
 - The baked-in "PARK & CHILL" and "URBAN EMPIRE" strip was cropped off (top 1.5%, bottom 11.5% on the 12 branded shots) and the real `nomad-logo.png` was stamped bottom-left (12% width) on all 19, so only NOMAD branding shows. Originals without the strip are not in the repo.
 - Nov 29 (later): 4 more photos: `58-…minister-of-enjoyment…`, `59-…hennessy-martell-table`, `60-…green-lights-venue` (Park & Chill, strip cropped + NOMAD logo stamped), `61-swift-friday-…-v3` (marks cropped, its own NOMAD logo kept). Home: `hero/park-and-chill-green-venue.jpg` (logo-free) is the first hero slide; 58 and 60 added to the Experience PicSlider.
+
+## Update (Nov 29 2026): polish without external setup
+- Favicon/app icons (`src/app/icon.png`, `apple-icon.png`, `public/icon-192/512.png`, black bg + NOMAD logo), `manifest.ts`, theme colour viewport.
+- Branded `not-found.tsx` and `error.tsx`; skip-to-content link; gold focus rings.
+- `/events`: "This week at NOMAD" = next 7 days with real dates (Kampala time), matched to weekly nights, Reserve button preselects the night. Days with no night say "No public night" (no invented facts).
+- Reserve form: date picker cannot select past dates (Kampala time).
+- Order page mobile fix: the page was ~753px wide on a 390px phone (the swipeable tabs forced the grid wider, so the page scrolled sideways like "two screens"). Fixed with `minmax(0,1fr)` + `min-width:0` on `.order-layout`/`.order-main`/`.mgrid` at the end of globals.css. Checked 360/390/430px: no horizontal overflow on /order (all tabs) and /.
