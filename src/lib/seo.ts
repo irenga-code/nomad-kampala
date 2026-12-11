@@ -8,13 +8,13 @@ export const abs = (path: string) => (/^https?:/.test(path) ? path : `${SITE.url
 export const lastModified = () => new Date(`${CONTENT_UPDATED}T00:00:00+03:00`);
 
 export const OG = {
-  home: { src: "/images/og/og-home.jpg", alt: "NOMAD Kampala night club: live artists, DJs and VIP bottle service on Bunga - Ggaba Road" },
+  home: { src: "/images/og/og-home.jpg", alt: "NOMAD Kampala night club on Bunga – Ggaba Road: live artists, DJs and VIP bottle service" },
   events: { src: "/images/og/og-events.jpg", alt: "Weekly nights at NOMAD Kampala: Tipsy Tuesday, Run The City, Swift Friday, The After Dark and Sunday School" },
   order: { src: "/images/og/og-order.jpg", alt: "Bottle service and restaurant food to order from NOMAD Kampala" },
   gallery: { src: "/images/og/og-gallery.jpg", alt: "Photos from nights at NOMAD Kampala night club" },
   archive: { src: "/images/og/og-archive.jpg", alt: "Past nights and international artists at NOMAD Kampala" },
-  contact: { src: "/images/og/og-contact.jpg", alt: "NOMAD Kampala, opposite Shell on Bunga - Ggaba Road" },
-  reserve: { src: "/images/og/og-reserve.jpg", alt: "Reserve a VIP table at NOMAD Kampala" },
+  contact: { src: "/images/og/og-contact.jpg", alt: "NOMAD Kampala night club, opposite Shell on Bunga – Ggaba Road, Kampala" },
+  reserve: { src: "/images/og/og-reserve.jpg", alt: "Reserve a VIP table at NOMAD Kampala, Bunga – Ggaba Road" },
 };
 
 type MetaInput = {
@@ -53,7 +53,7 @@ const place = {
   "@type": "Place",
   name: SITE.name,
   address: {
-    "@type": "PostalAddress", streetAddress: "Bunga - Ggaba Road, opposite Shell",
+    "@type": "PostalAddress", streetAddress: "Opposite Shell, Bunga - Ggaba Road",
     addressLocality: "Kampala", addressRegion: "Central Region", addressCountry: "UG",
   },
   ...(GEO ? { geo: { "@type": "GeoCoordinates", latitude: GEO.lat, longitude: GEO.lng } } : {}),
@@ -108,7 +108,7 @@ export function siteGraph(events: NightEvent[]) {
           : {}),
         areaServed: { "@type": "City", name: "Kampala" },
         priceRange: "$$",
-        servesCuisine: ["Pizza", "Grill", "Ugandan", "Bar snacks"],
+        servesCuisine: ["Grills", "Pizza", "Bar food"],
         hasMenu: abs("/order"),
         acceptsReservations: abs("/reserve"),
         sameAs: [SITE.instagram],

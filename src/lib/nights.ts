@@ -49,12 +49,12 @@ export const NIGHT_EXTRA: Record<string, NightExtra> = {
   "the-after-dark": {
     chips: ["Top DJs", "Full hype team", "Just Between Friends"],
     photos: [
-      { src: `${I}23-martell-cartel-bottle.jpg`, alt: "Martell Cartel bottle service with LED signs at NOMAD Kampala" },
-      { src: `${I}16-dj-booth.jpg`, alt: "Guest at the DJ booth at NOMAD Kampala night club" },
-      { src: `${I}22-martell-cartel-sign.jpg`, alt: "Martell stage sign and crowd at NOMAD Kampala" },
+      { src: `${I}23-martell-cartel-bottle.jpg`, alt: "Martell Cartel bottle service with LED signs at NOMAD Kampala, Bunga – Ggaba Road" },
+      { src: `${I}16-dj-booth.jpg`, alt: "Guest at the DJ booth during The After Dark, NOMAD Kampala, Bunga – Ggaba Road" },
+      { src: `${I}22-martell-cartel-sign.jpg`, alt: "Martell stage sign and crowd at NOMAD Kampala, Bunga – Ggaba Road" },
     ],
-    seoTitle: "The After Dark: Saturday Night Club in Kampala",
-    seoDescription: "The After Dark, presented by Just Between Friends, is NOMAD Kampala's Saturday late-night party with top DJs, a full hype team and VIP tables. Book now.",
+    seoTitle: "The After Dark: Saturday Night in Kampala | Bunga – Ggaba Road",
+    seoDescription: "The After Dark is NOMAD Kampala's Saturday late-night party on Bunga – Ggaba Road: top DJs, a full hype team and VIP tables. Book on +256 751 087 952.",
     ogImage: `${I}og/og-the-after-dark.jpg`,
   },
   "sunday-school": {

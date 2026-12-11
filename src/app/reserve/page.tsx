@@ -7,8 +7,8 @@ import { toLd } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 export const metadata = pageMeta({
-  title: "Reserve a VIP Table | Bottle Service Kampala",
-  description: "Reserve a VIP table at NOMAD Kampala night club. Bottle service, birthdays and celebrations on Tipsy Tuesday, Run The City, Swift Friday, The After Dark and Sunday School.",
+  title: "Reserve a VIP Table in Kampala | Bunga – Ggaba Road",
+  description: "Book a VIP table at NOMAD Kampala, Bunga – Ggaba Road. Bottle service, birthdays and celebrations. Call or WhatsApp +256 751 087 952 to reserve.",
   path: "/reserve",
   image: OG.reserve,
 });

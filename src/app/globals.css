@@ -452,6 +452,8 @@ footer.site .social b { font-weight: 400; color: var(--cream); font-size: 1.05re
 
 /* ===== mobile menu ===== */
 .hdr-burger { display: none; }
+nav a[href^="tel:"] { letter-spacing: 0.08em; }
+@media (max-width: 1180px) { .hdr-tel { display: none; } }
 .burger { display: inline-flex; flex-direction: column; gap: 5px; background: transparent; border: 1px solid var(--line); padding: 0.7rem 0.65rem; cursor: pointer; }
 .burger span { display: block; width: 20px; height: 1.5px; background: var(--gold); }
 .mmenu { position: fixed; inset: 0; z-index: 120; background: #07050b; display: flex; flex-direction: column; padding: 1rem 1.4rem 1.6rem; overflow-y: auto; animation: fadein 0.25s; }

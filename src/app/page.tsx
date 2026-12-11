@@ -19,7 +19,7 @@ export const dynamic = "force-dynamic";
 export const metadata = pageMeta({
   title: "NOMAD Kampala | Night Club & VIP Lounge in Kampala, Uganda",
   absoluteTitle: true,
-  description: "NOMAD is a premium night club and VIP lounge on Bunga - Ggaba Road, Kampala. Live artists, resident DJs, Swift Friday, bottle service and VIP table reservations.",
+  description: "NOMAD Kampala is a premium night club and VIP lounge on Bunga – Ggaba Road, Kampala. Live artists, DJs, bottle service and VIP tables. Book on +256 751 087 952.",
   path: "/",
   image: OG.home,
 });

@@ -16,6 +16,7 @@ export default function Header() {
           <ul>
             <NavLinks />
             <li className="ig"><a className="ig-link" href={SITE.instagram} target="_blank" rel="noopener noreferrer" aria-label="NOMAD Kampala on Instagram"><InstagramIcon /></a></li>
+            <li className="hdr-tel"><a href={`tel:${SITE.phones[0]}`}>{SITE.phoneLabels[0]}</a></li>
             <li className="hdr-tools"><CartButton /></li>
             <li className="rsv"><Link className="btn solid" href="/reserve">Reserve</Link></li>
             <li className="hdr-burger"><MobileMenu /></li>

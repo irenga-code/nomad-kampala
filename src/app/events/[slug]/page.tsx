@@ -52,7 +52,7 @@ export default function EventPage({ params }: Props) {
               <Link className="btn" href="/events">All events</Link>
             </p>
           </div>
-          <div className="pic"><img src={opt(e.image, 1080)} alt={`${e.title} night at NOMAD Kampala`} /></div>
+          <div className="pic"><img src={opt(e.image, 1080)} alt={`${e.title} night at NOMAD Kampala, Bunga – Ggaba Road`} /></div>
         </div>
       </section>
       {photos.length > 0 && (

@@ -3,8 +3,8 @@ import { breadcrumbLd, OG, pageMeta } from "@/lib/seo";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 
 export const metadata = pageMeta({
-  title: "Contact & Directions: Night Club on Ggaba Road, Kampala",
-  description: "Find NOMAD Kampala night club opposite Shell on Bunga - Ggaba Road. Call or WhatsApp +256 751 087 952 to reserve a VIP table or ask about bottle service.",
+  title: "Contact & Directions | NOMAD Kampala, Bunga – Ggaba Road",
+  description: "Directions to NOMAD Kampala night club, opposite Shell on Bunga – Ggaba Road, Kampala. Call or WhatsApp +256 751 087 952 to reserve a table.",
   path: "/contact",
   image: OG.contact,
 });

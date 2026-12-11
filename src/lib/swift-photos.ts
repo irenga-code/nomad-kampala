@@ -1,5 +1,5 @@
 // Swift Friday photos (public/images) and where they are used around the site.
-const P = (f: string, alt: string) => ({ src: `/images/${f}.jpg`, alt: `${alt} at Swift Friday, NOMAD Kampala night club` });
+const P = (f: string, alt: string) => ({ src: `/images/${f}.jpg`, alt: `${alt} at Swift Friday, NOMAD Kampala night club, Bunga – Ggaba Road` });
 
 export const SWIFT = {
   stage: P("27-swift-friday-artist-on-stage-v2", "Live artist performing on stage"),
