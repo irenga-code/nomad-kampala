@@ -21,6 +21,7 @@ export default function Footer() {
             {SITE.phones.map((p, i) => (
               <p key={p}><a href={`tel:${p}`}>{SITE.phoneLabels[i]}</a></p>
             ))}
+            <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
           </div>
           <div>
             <h2>Explore</h2>

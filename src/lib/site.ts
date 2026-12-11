@@ -3,6 +3,7 @@ export const SITE = {
   url: process.env.SITE_URL || "https://www.nomadkampala.com",
   phones: ["+256751087952"],
   phoneLabels: ["+256 751 087 952"],
+  email: "nomadklaa@gmail.com",
   instagram: "https://www.instagram.com/nomad_kampala/",
   instagramHandle: "@nomad_kampala",
   address: "Opposite Shell, Bunga - Ggaba Road, Kampala, Uganda",
